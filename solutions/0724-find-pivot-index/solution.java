@@ -1,29 +1,30 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-        int lsum, rsum;
+        int prefSum[] = new int[nums.length];
+
+        prefSum[0] = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            prefSum[i] = prefSum[i - 1] + nums[i];
+        }
+
+        int totSum = prefSum[nums.length - 1];
+
+        int lsum = 0;
         for (int i = 0; i < nums.length; i++) {
-            lsum = 0;
-            rsum = 0;
 
-            for (int j = 0; j < nums.length; j++) {
-                if (nums.length == 1)
+            if (i == 0) {
+                if (totSum - nums[i] == lsum) {
+
                     return i;
-
-                if (j < i) {
-                    lsum += nums[j];
+                }else{
+                    i=1;
                 }
             }
 
-            for (int k = i + 1; k < nums.length; k++) {
-                rsum += nums[k];
-            }
-
-            if (lsum == rsum) {
+            if (prefSum[i - 1] == totSum - prefSum[i - 1] - nums[i]) {
                 return i;
-            } 
-
+            }
         }
-
         return -1;
     }
 }
